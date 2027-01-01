@@ -94,131 +94,145 @@
       border-color: var(--gold-line);
     }
 
-    /* Classic physical tarot card styling */
+    /* Golden Art Nouveau physical card front (crisp ivory margin + gold whiplash filigree) */
     .tarot-card-front {
       position: relative;
-      background:
-        radial-gradient(ellipse at 50% 24%, rgba(255, 250, 236, 0.92) 0%, rgba(242, 230, 200, 0.96) 56%, rgba(223, 203, 162, 0.99) 100%);
-      color: #261b12;
-      border: 1.5px solid #b88c3e;
+      background: linear-gradient(160deg, #fcfaf3 0%, #f5efe0 100%);
+      border-radius: 14px;
+      padding: 6px;
+      border: 1px solid rgba(145, 110, 48, 0.38);
       box-shadow:
-        0 14px 30px -12px rgba(15, 11, 6, 0.42),
-        0 3px 8px -2px rgba(15, 11, 6, 0.22),
-        inset 0 0 0 1px rgba(255, 252, 242, 0.72),
-        inset 0 0 26px rgba(145, 104, 38, 0.12);
+        0 18px 34px -14px rgba(18, 12, 6, 0.44),
+        0 4px 10px -3px rgba(18, 12, 6, 0.2),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.85);
     }
 
-    .tarot-card-front-inner {
+    .tarot-card-front-sm {
+      border-radius: 11px;
+      padding: 4px;
+    }
+
+    .tarot-nouveau-stage {
       position: relative;
-      display: flex;
-      flex-direction: column;
       width: 100%;
       height: 100%;
-      border: 1px solid rgba(156, 112, 36, 0.72);
-      border-radius: 9px;
-      padding: 6px;
-      background: linear-gradient(180deg, rgba(255, 251, 240, 0.35) 0%, rgba(228, 210, 170, 0.18) 100%);
-      box-shadow: inset 0 0 0 2px rgba(246, 237, 212, 0.7), inset 0 0 0 3px rgba(156, 112, 36, 0.34);
-    }
-
-    .tarot-numeral-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 1px 4px 3px;
-      line-height: 1;
-      color: #6f4b14;
-      font-family: var(--serif);
-      font-weight: 700;
-      letter-spacing: 0.14em;
-    }
-
-    .tarot-numeral-bar::before,
-    .tarot-numeral-bar::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(148, 106, 36, 0.65), transparent);
-    }
-
-    .tarot-art-window {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      border-radius: 7px 7px 4px 4px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid #9e7328;
-      box-shadow: inset 0 0 12px rgba(16, 12, 8, 0.25), 0 1px 0 rgba(255, 252, 242, 0.7);
-      background: #1a243d;
+      background: #efe5cf;
+      box-shadow: inset 0 0 0 1px rgba(105, 76, 26, 0.55);
     }
 
-    .tarot-title-banner {
-      position: relative;
-      margin-top: 5px;
-      padding: 4px 6px 3px;
-      text-align: center;
-      border-top: 1px solid rgba(156, 112, 36, 0.62);
-      border-bottom: 1px solid rgba(156, 112, 36, 0.45);
-      background: linear-gradient(90deg, rgba(226, 206, 162, 0.18) 0%, rgba(255, 249, 232, 0.68) 50%, rgba(226, 206, 162, 0.18) 100%);
+    .tarot-card-front-sm .tarot-nouveau-stage {
+      border-radius: 6px;
     }
 
-    .tarot-title-ko {
-      font-family: var(--serif);
-      font-weight: 700;
-      color: #241910;
-      letter-spacing: 0.08em;
-      line-height: 1.2;
-    }
-
-    .tarot-title-en {
-      font-family: Georgia, serif;
-      color: #705222;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      line-height: 1.15;
-    }
-
-    .tarot-rev-badge {
+    .tarot-art-media {
       position: absolute;
-      top: 5px;
-      right: 5px;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tarot-nouveau-frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Symmetrical top & bottom cream oval Roman numeral cartouches */
+    .tarot-cartouche {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 3;
-      padding: 1px 5px;
+      min-width: 34px;
+      padding: 2px 9px 1px;
       border-radius: 999px;
-      background: rgba(24, 18, 12, 0.76);
-      border: 1px solid rgba(226, 190, 112, 0.65);
-      color: #f3dc9e;
+      background: linear-gradient(180deg, #fffdf7 0%, #f1e6c9 100%);
+      border: 1.15px solid #9d7328;
+      box-shadow:
+        0 1px 4px rgba(28, 19, 8, 0.28),
+        inset 0 0 0 1px rgba(255, 253, 245, 0.9);
+      color: #2c1e10;
+      font-family: Georgia, "Noto Serif KR", serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .tarot-cartouche-top {
+      top: 4px;
+    }
+
+    .tarot-cartouche-bottom {
+      bottom: 4px;
+    }
+
+    .tarot-card-front-sm .tarot-cartouche {
+      min-width: 26px;
+      padding: 1px 6px 1px;
+      font-size: 9px;
+      border-width: 1px;
+    }
+
+    .tarot-card-front-sm .tarot-cartouche-top {
+      top: 3px;
+    }
+
+    .tarot-card-front-sm .tarot-cartouche-bottom {
+      bottom: 3px;
+    }
+
+    .tarot-rev-chip {
+      position: absolute;
+      top: 50%;
+      right: 6px;
+      transform: translateY(-50%);
+      z-index: 4;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(34, 24, 14, 0.82);
+      border: 1px solid rgba(235, 198, 118, 0.8);
+      color: #fae7b2;
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.02em;
-      line-height: 1.3;
+      pointer-events: none;
     }
 
-    /* Classic midnight-indigo gold-foil card back */
+    /* Matching ivory-border Art Nouveau midnight-indigo gold-foil card back */
     .tarot-card-back {
-      background: linear-gradient(155deg, #1b2847 0%, #11182c 55%, #0c1221 100%);
-      border: 1.5px solid #c79c4c;
+      background: linear-gradient(160deg, #fcfaf3 0%, #f4ede0 100%);
+      border-radius: 14px;
+      padding: 6px;
+      border: 1px solid rgba(145, 110, 48, 0.42);
       box-shadow:
-        0 12px 26px -10px rgba(8, 10, 18, 0.55),
-        inset 0 0 0 1px rgba(245, 224, 168, 0.35);
+        0 16px 30px -12px rgba(8, 10, 18, 0.52),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.82);
     }
 
-    /* Subtle hover foil sheen on guide cards */
+    /* Subtle hover lift on guide cards */
     .guide-card-btn {
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.24s ease,
-                  border-color 0.24s ease;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.26s ease;
     }
 
     .guide-card-btn:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 28px -14px rgba(20, 14, 6, 0.35);
+      transform: translateY(-5px);
+      filter: drop-shadow(0 12px 18px rgba(22, 14, 6, 0.22));
     }
 
     /* 3D Card Flip Mechanics */
     .flip-scene {
-      perspective: 1200px;
+      perspective: 1300px;
     }
 
     .flip-inner {
@@ -226,12 +240,12 @@
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
-      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
     }
 
     .flip-inner:hover:not(.is-flipped) {
-      transform: translateY(-5px) rotateZ(-0.6deg);
+      transform: translateY(-6px) rotateZ(-0.6deg);
     }
 
     .flip-inner.is-flipped {
@@ -243,26 +257,26 @@
       inset: 0;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      border-radius: 13px;
+      border-radius: 14px;
       overflow: hidden;
     }
 
     .flip-front {
       transform: rotateY(180deg);
-      padding: 5px;
     }
 
     .flip-back {
-      padding: 0;
+      padding: 6px;
     }
 
     /* Tactile Card Back Hover in Deck Grid */
     .deck-card {
       position: relative;
-      background: linear-gradient(155deg, #1b2847 0%, #10172b 100%);
-      border: 1.2px solid #c39747;
-      border-radius: 8px;
-      box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.38);
+      background: linear-gradient(160deg, #fcfaf3 0%, #f3ecdd 100%);
+      border: 1px solid rgba(162, 122, 48, 0.55);
+      border-radius: 7px;
+      padding: 2px;
+      box-shadow: 0 5px 12px -4px rgba(14, 12, 18, 0.36);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 0.24s ease,
                   opacity 0.24s ease,
@@ -272,9 +286,9 @@
     }
 
     .deck-card:hover:not(.is-picked):not(:disabled) {
-      transform: translateY(-11px) scale(1.05);
-      border-color: #f0d28c;
-      box-shadow: 0 12px 24px -8px rgba(10, 14, 28, 0.55), 0 0 14px rgba(217, 177, 94, 0.35);
+      transform: translateY(-11px) scale(1.06);
+      border-color: #d9ae52;
+      box-shadow: 0 14px 24px -8px rgba(10, 14, 28, 0.52), 0 0 14px rgba(217, 177, 94, 0.38);
       z-index: 20;
     }
 
@@ -1938,101 +1952,141 @@
         return `<svg viewBox="0 0 160 216" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs}${bg}${motifs[id] || motifs[0]}${innerArch}</svg>`;
       }
 
+      /* Cards with full-resolution Golden Art Nouveau WebP illustrations (0-13) */
+      const ILLUSTRATED_CARD_IDS = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+
+      /* Symmetrical Art Nouveau whiplash gold-foil border frame (inspired by Golden Art Nouveau Tarot) */
+      function getNouveauFrameSVG() {
+        const u = `nf_${++__tarotSvgUid}`;
+        return `<svg class="tarot-nouveau-frame-svg" viewBox="0 0 180 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="${u}_g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fae6a2"/>
+              <stop offset="32%" stop-color="#c99c3e"/>
+              <stop offset="68%" stop-color="#f2d68a"/>
+              <stop offset="100%" stop-color="#8c641c"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer hairline border -->
+          <rect x="2" y="2" width="176" height="316" rx="7" fill="none" stroke="url(#${u}_g)" stroke-width="2.6"/>
+          <rect x="2" y="2" width="176" height="316" rx="7" fill="none" stroke="#5b3f15" stroke-opacity="0.55" stroke-width="0.65"/>
+          <!-- Inner sweeping arch lines -->
+          <path d="M9 36C9 18 22 9 42 9H64M116 9H138C158 9 171 18 171 36M9 284C9 302 22 311 42 311H64M116 311H138C158 311 171 302 171 284" fill="none" stroke="url(#${u}_g)" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Flowing Art Nouveau corner whiplash tendrils (top-left) -->
+          <path d="M5 64C5 34 10 14 32 7C42 4 54 6 62 11C50 13 40 16 32 24C21 35 16 50 11 66Z" fill="url(#${u}_g)" fill-opacity="0.88" stroke="#5e4116" stroke-width="0.55"/>
+          <path d="M12 22C24 14 34 14 44 21M14 40C18 30 24 23 34 18" fill="none" stroke="#fff7d9" stroke-opacity="0.7" stroke-width="0.7"/>
+          <!-- Top-right (mirrored) -->
+          <path d="M175 64C175 34 170 14 148 7C138 4 126 6 118 11C130 13 140 16 148 24C159 35 164 50 169 66Z" fill="url(#${u}_g)" fill-opacity="0.88" stroke="#5e4116" stroke-width="0.55"/>
+          <path d="M168 22C156 14 146 14 136 21M166 40C162 30 156 23 146 18" fill="none" stroke="#fff7d9" stroke-opacity="0.7" stroke-width="0.7"/>
+          <!-- Bottom-left -->
+          <path d="M5 256C5 286 10 306 32 313C42 316 54 314 62 309C50 307 40 304 32 296C21 285 16 270 11 254Z" fill="url(#${u}_g)" fill-opacity="0.88" stroke="#5e4116" stroke-width="0.55"/>
+          <!-- Bottom-right -->
+          <path d="M175 256C175 286 170 306 148 313C138 316 126 314 118 309C130 307 140 304 148 296C159 285 164 270 169 254Z" fill="url(#${u}_g)" fill-opacity="0.88" stroke="#5e4116" stroke-width="0.55"/>
+          <!-- Side filigree stems -->
+          <line x1="6" y1="68" x2="6" y2="252" stroke="url(#${u}_g)" stroke-width="1.3"/>
+          <line x1="174" y1="68" x2="174" y2="252" stroke="url(#${u}_g)" stroke-width="1.3"/>
+          <!-- Small corner blossom dots -->
+          <circle cx="15" cy="15" r="2.2" fill="#fff8de" stroke="#6c4b14" stroke-width="0.5"/>
+          <circle cx="165" cy="15" r="2.2" fill="#fff8de" stroke="#6c4b14" stroke-width="0.5"/>
+          <circle cx="15" cy="305" r="2.2" fill="#fff8de" stroke="#6c4b14" stroke-width="0.5"/>
+          <circle cx="165" cy="305" r="2.2" fill="#fff8de" stroke="#6c4b14" stroke-width="0.5"/>
+        </svg>`;
+      }
+
       /* Classic heirloom midnight-indigo & gold-foil card back */
       function getCardBackSVG(compact) {
         const u = `cb_${++__tarotSvgUid}`;
         if (compact) {
-          return `<svg viewBox="0 0 60 92" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block" aria-hidden="true">
+          return `<svg viewBox="0 0 60 98" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block rounded-[5px]" aria-hidden="true">
             <defs>
               <linearGradient id="${u}_bg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1e2d50"/>
-                <stop offset="55%" stop-color="#131d36"/>
-                <stop offset="100%" stop-color="#0c1324"/>
+                <stop offset="0%" stop-color="#1e2d52"/>
+                <stop offset="55%" stop-color="#121c36"/>
+                <stop offset="100%" stop-color="#0b1224"/>
               </linearGradient>
               <linearGradient id="${u}_g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f7e2a8"/>
-                <stop offset="55%" stop-color="#d4aa52"/>
-                <stop offset="100%" stop-color="#9e7224"/>
+                <stop offset="0%" stop-color="#fae5a5"/>
+                <stop offset="52%" stop-color="#d4a64a"/>
+                <stop offset="100%" stop-color="#966a1e"/>
               </linearGradient>
             </defs>
-            <rect width="60" height="92" fill="url(#${u}_bg)"/>
-            <rect x="4" y="4" width="52" height="84" rx="4" fill="none" stroke="url(#${u}_g)" stroke-width="1.1"/>
-            <rect x="7" y="7" width="46" height="78" rx="2.5" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.5" stroke-width="0.6"/>
-            <path d="M30 14L46 46L30 78L14 46Z" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.55" stroke-width="0.75"/>
-            <circle cx="30" cy="46" r="11" fill="#182647" stroke="url(#${u}_g)" stroke-width="1"/>
-            <path d="M30 33L32.8 43.2L43 46L32.8 48.8L30 59L27.2 48.8L17 46L27.2 43.2Z" fill="url(#${u}_g)"/>
-            <circle cx="30" cy="46" r="2.3" fill="#131d36"/>
-            <circle cx="30" cy="18" r="1.5" fill="#f7e2a8"/>
-            <circle cx="30" cy="74" r="1.5" fill="#f7e2a8"/>
+            <rect width="60" height="98" fill="url(#${u}_bg)"/>
+            <rect x="3" y="3" width="54" height="92" rx="4" fill="none" stroke="url(#${u}_g)" stroke-width="1.1"/>
+            <rect x="6" y="6" width="48" height="86" rx="2.5" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.48" stroke-width="0.6"/>
+            <path d="M30 14L46 49L30 84L14 49Z" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.6" stroke-width="0.75"/>
+            <circle cx="30" cy="49" r="11" fill="#182647" stroke="url(#${u}_g)" stroke-width="1"/>
+            <path d="M30 35L33 46L44 49L33 52L30 63L27 52L16 49L27 46Z" fill="url(#${u}_g)"/>
+            <circle cx="30" cy="49" r="2.2" fill="#121c36"/>
+            <path d="M25 18C27 21 33 21 35 18" fill="none" stroke="url(#${u}_g)" stroke-width="0.8"/>
+            <path d="M25 80C27 77 33 77 35 80" fill="none" stroke="url(#${u}_g)" stroke-width="0.8"/>
           </svg>`;
         }
-        return `<svg viewBox="0 0 180 280" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block" aria-hidden="true">
+        return `<svg viewBox="0 0 180 310" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block rounded-[8px]" aria-hidden="true">
           <defs>
             <linearGradient id="${u}_bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1e2d52"/>
-              <stop offset="50%" stop-color="#121b33"/>
+              <stop offset="0%" stop-color="#1e2f56"/>
+              <stop offset="50%" stop-color="#111a33"/>
               <stop offset="100%" stop-color="#0b1122"/>
             </linearGradient>
-            <radialGradient id="${u}_glow" cx="50%" cy="50%" r="48%">
-              <stop offset="0%" stop-color="#e8c36d" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#121b33" stop-opacity="0"/>
+            <radialGradient id="${u}_glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e8c36d" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#111a33" stop-opacity="0"/>
             </radialGradient>
             <linearGradient id="${u}_g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fae5aa"/>
-              <stop offset="50%" stop-color="#d4aa52"/>
-              <stop offset="100%" stop-color="#9b6e22"/>
+              <stop offset="0%" stop-color="#fbe7aa"/>
+              <stop offset="50%" stop-color="#d4a64a"/>
+              <stop offset="100%" stop-color="#966a1e"/>
             </linearGradient>
             <pattern id="${u}_lat" width="20" height="20" patternUnits="userSpaceOnUse">
               <path d="M10 0L20 10L10 20L0 10Z" fill="none" stroke="#d4aa52" stroke-opacity="0.16" stroke-width="0.6"/>
-              <circle cx="10" cy="10" r="0.8" fill="#f7e2a8" fill-opacity="0.28"/>
+              <circle cx="10" cy="10" r="0.85" fill="#fae6a8" fill-opacity="0.32"/>
             </pattern>
           </defs>
-          <rect width="180" height="280" fill="url(#${u}_bg)"/>
-          <rect width="180" height="280" fill="url(#${u}_glow)"/>
-          <rect x="14" y="14" width="152" height="252" rx="7" fill="url(#${u}_lat)"/>
-          <!-- Ornate triple frame -->
-          <rect x="8" y="8" width="164" height="264" rx="9" fill="none" stroke="url(#${u}_g)" stroke-width="1.8"/>
-          <rect x="14" y="14" width="152" height="252" rx="6" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.7" stroke-width="0.9"/>
-          <rect x="20" y="20" width="140" height="240" rx="4" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.4" stroke-width="0.65"/>
-          <!-- Corner diamond filigree -->
-          <path d="M20 40C31 40 40 31 40 20M160 40C149 40 140 31 140 20M20 240C31 240 40 249 40 260M160 240C149 240 140 249 140 260" fill="none" stroke="url(#${u}_g)" stroke-width="1.1"/>
-          <circle cx="24" cy="24" r="2.2" fill="#fae5aa"/>
-          <circle cx="156" cy="24" r="2.2" fill="#fae5aa"/>
-          <circle cx="24" cy="256" r="2.2" fill="#fae5aa"/>
-          <circle cx="156" cy="256" r="2.2" fill="#fae5aa"/>
-          <!-- Inner sacred diamond & arch -->
-          <path d="M90 36L140 140L90 244L40 140Z" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.7" stroke-width="1"/>
-          <path d="M90 52L128 140L90 228L52 140Z" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.45" stroke-width="0.7"/>
-          <!-- Twin crescent moons (top & bottom) -->
-          <path d="M81 56C81 64 99 64 99 56C96 68 84 68 81 56Z" fill="url(#${u}_g)"/>
-          <path d="M81 224C81 216 99 216 99 224C96 212 84 212 81 224Z" fill="url(#${u}_g)"/>
+          <rect width="180" height="310" fill="url(#${u}_bg)"/>
+          <rect width="180" height="310" fill="url(#${u}_glow)"/>
+          <rect x="12" y="12" width="156" height="286" rx="7" fill="url(#${u}_lat)"/>
+          <rect x="6" y="6" width="168" height="298" rx="9" fill="none" stroke="url(#${u}_g)" stroke-width="2"/>
+          <rect x="12" y="12" width="156" height="286" rx="6" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.72" stroke-width="0.9"/>
+          <rect x="18" y="18" width="144" height="274" rx="4" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.4" stroke-width="0.65"/>
+          <!-- Art Nouveau corner flourishes -->
+          <path d="M18 46C32 46 46 32 46 18M162 46C148 46 134 32 134 18M18 264C32 264 46 278 46 292M162 264C148 264 134 278 134 292" fill="none" stroke="url(#${u}_g)" stroke-width="1.2"/>
+          <circle cx="24" cy="24" r="2.4" fill="#fbe7aa"/>
+          <circle cx="156" cy="24" r="2.4" fill="#fbe7aa"/>
+          <circle cx="24" cy="286" r="2.4" fill="#fbe7aa"/>
+          <circle cx="156" cy="286" r="2.4" fill="#fbe7aa"/>
+          <!-- Symmetrical sacred diamond frame -->
+          <path d="M90 36L144 155L90 274L36 155Z" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.72" stroke-width="1.1"/>
+          <path d="M90 54L130 155L90 256L50 155Z" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.46" stroke-width="0.75"/>
+          <!-- Twin crescent moons & floral stars -->
+          <path d="M78 58C78 69 102 69 102 58C98 73 82 73 78 58Z" fill="url(#${u}_g)"/>
+          <path d="M78 252C78 241 102 241 102 252C98 237 82 237 78 252Z" fill="url(#${u}_g)"/>
           <!-- Central celestial compass rose -->
-          <circle cx="90" cy="140" r="38" fill="#131d36" stroke="url(#${u}_g)" stroke-width="1.6"/>
-          <circle cx="90" cy="140" r="31" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.65" stroke-width="0.8" stroke-dasharray="3 3"/>
-          <path d="M90 98L96 134L132 140L96 146L90 182L84 146L48 140L84 134Z" fill="url(#${u}_g)"/>
-          <path d="M65 115L90 132L115 115L98 140L115 165L90 148L65 165L82 140Z" fill="#fae5aa" fill-opacity="0.72"/>
-          <circle cx="90" cy="140" r="9" fill="#131d36" stroke="#fae5aa" stroke-width="1.2"/>
-          <circle cx="90" cy="140" r="3.5" fill="#fae5aa"/>
+          <circle cx="90" cy="155" r="40" fill="#121c36" stroke="url(#${u}_g)" stroke-width="1.7"/>
+          <circle cx="90" cy="155" r="32" fill="none" stroke="url(#${u}_g)" stroke-opacity="0.65" stroke-width="0.8" stroke-dasharray="3 3"/>
+          <path d="M90 110L96 149L135 155L96 161L90 200L84 161L45 155L84 149Z" fill="url(#${u}_g)"/>
+          <path d="M64 129L90 147L116 129L98 155L116 181L90 163L64 181L82 155Z" fill="#fbe7aa" fill-opacity="0.76"/>
+          <circle cx="90" cy="155" r="9.5" fill="#121c36" stroke="#fbe7aa" stroke-width="1.2"/>
+          <circle cx="90" cy="155" r="3.6" fill="#fbe7aa"/>
         </svg>`;
       }
 
-      /* Reusable classic tarot card front renderer */
+      /* Reusable Golden Art Nouveau card front (photo-1.png inspired) */
       function renderTarotCardFrontHTML(card, reversed, opts) {
         const size = (opts && opts.size) || 'lg';
         const isSm = size === 'sm';
+        const useImg = ILLUSTRATED_CARD_IDS.has(card.id);
+        const mediaHTML = useImg
+          ? `<img src="./assets/cards/${card.id}.webp" alt="${card.numeral} ${card.nameKo} (${card.nameEn})" class="tarot-art-media ${reversed ? 'reversed-art' : ''}" loading="${isSm ? 'lazy' : 'eager'}" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+             <div class="tarot-art-media ${reversed ? 'reversed-art' : ''}" style="display:none;">${getCardArtSVG(card.id)}</div>`
+          : `<div class="tarot-art-media ${reversed ? 'reversed-art' : ''}">${getCardArtSVG(card.id)}</div>`;
+
         return `
-          <div class="tarot-card-front-inner">
-            ${reversed ? `<span class="tarot-rev-badge">역</span>` : ''}
-            <div class="tarot-numeral-bar ${isSm ? 'text-[11px]' : 'text-xs'}">
-              <span>${card.numeral}</span>
-            </div>
-            <div class="tarot-art-window ${reversed ? 'reversed-art' : ''}">
-              ${getCardArtSVG(card.id)}
-            </div>
-            <div class="tarot-title-banner">
-              <p class="tarot-title-ko ${isSm ? 'text-xs' : 'text-sm'}">${card.nameKo}</p>
-              <p class="tarot-title-en ${isSm ? 'text-[9px]' : 'text-[10px]'}">${card.nameEn}</p>
-            </div>
+          <div class="tarot-nouveau-stage">
+            ${mediaHTML}
+            ${getNouveauFrameSVG()}
+            <div class="tarot-cartouche tarot-cartouche-top">${card.numeral}</div>
+            <div class="tarot-cartouche tarot-cartouche-bottom">${card.numeral}</div>
+            ${reversed && !isSm ? `<span class="tarot-rev-chip">역방향</span>` : ''}
           </div>
         `;
       }
@@ -2304,7 +2358,7 @@
           return `<div class="flex flex-col items-center gap-1.5">
             <div class="w-14 h-22 sm:w-16 sm:h-24 rounded-lg flex items-center justify-center overflow-hidden transition-all ${
               filled
-                ? 'tarot-card-back border border-gold shadow-md'
+                ? 'tarot-card-back !p-[2px] !rounded-[7px]'
                 : 'border border-dashed border-[var(--border)] bg-[var(--card)]'
             }" style="height: 88px;">
               ${filled ? getCardBackSVG(true) : `<span class="text-xs text-[var(--muted-foreground)]">${i + 1}</span>`}
@@ -2318,7 +2372,7 @@
         const deckGrid = document.getElementById('deckGrid');
         deckGrid.innerHTML = state.deckOrder.map((cardId, idx) => {
           const isPicked = pickedSet.has(cardId);
-          return `<button type="button" data-pick-card="${cardId}" class="deck-card w-full aspect-[2/3] max-w-[66px] overflow-hidden ${isPicked ? 'is-picked' : ''}" aria-label="${idx + 1}번째 카드 선택" ${isPicked ? 'disabled' : ''}>
+          return `<button type="button" data-pick-card="${cardId}" class="deck-card w-full aspect-[9/15] max-w-[66px] overflow-hidden ${isPicked ? 'is-picked' : ''}" aria-label="${idx + 1}번째 카드 선택" ${isPicked ? 'disabled' : ''}>
             ${getCardBackSVG(true)}
           </button>`;
         }).join('');
@@ -2358,22 +2412,23 @@
         row.innerHTML = state.picked.map((p, i) => {
           const card = getCard(p.cardId);
           const posLabel = spread.slots[i] || `카드 ${i + 1}`;
-          return `<div class="flex flex-col items-center gap-2.5 w-[174px] sm:w-[198px]">
-            <span class="text-xs font-medium text-gold">${posLabel}</span>
-            <div class="flip-scene w-[174px] h-[282px] sm:w-[198px] sm:h-[318px]">
+          return `<div class="flex flex-col items-center gap-2.5 w-[178px] sm:w-[214px]">
+            <span class="text-xs font-medium text-gold tracking-wide">${posLabel}</span>
+            <div class="flip-scene w-[178px] h-[316px] sm:w-[214px] sm:h-[380px]">
               <div class="flip-inner ${p.flipped ? 'is-flipped' : ''}" data-flip-index="${i}" role="button" tabindex="0" aria-label="${posLabel} 카드 ${p.flipped ? card.nameKo + ' 펼침' : '뒤집기'}">
                 <div class="flip-face flip-back tarot-card-back flex items-center justify-center">
                   ${getCardBackSVG(false)}
                 </div>
-                <div class="flip-face flip-front tarot-card-front flex flex-col">
+                <div class="flip-face flip-front tarot-card-front">
                   ${renderTarotCardFrontHTML(card, p.reversed, { size: 'lg' })}
                 </div>
               </div>
             </div>
-            <div class="h-5 flex items-center justify-center">
+            <div class="text-center space-y-1 min-h-[48px]">
               ${p.flipped
-                ? `<span class="text-xs px-2 py-0.5 rounded-full ${p.reversed ? 'bg-[var(--secondary)] text-[var(--muted-foreground)]' : 'bg-gold-soft text-gold'}">${card.element} · ${p.reversed ? '역방향' : '정방향'}</span>`
-                : `<span class="text-xs text-[var(--muted-foreground)]">눌러서 뒤집기</span>`
+                ? `<p class="font-serif-tarot text-sm sm:text-base font-semibold text-[var(--foreground)] leading-tight">${card.numeral}. ${card.nameKo}</p>
+                   <p class="text-xs text-[var(--muted-foreground)]">${card.nameEn} · <span class="${p.reversed ? 'text-[var(--muted-foreground)]' : 'text-gold font-medium'}">${p.reversed ? '역방향' : '정방향'}</span></p>`
+                : `<p class="text-xs text-[var(--muted-foreground)] pt-1">카드를 눌러 뒤집어 보세요</p>`
               }
             </div>
           </div>`;
@@ -2481,12 +2536,15 @@
         document.getElementById('guideEmpty').classList.toggle('hidden', list.length > 0);
         document.getElementById('guideGrid').innerHTML = list.map((c) => `
           <button type="button" data-open-card="${c.id}" class="guide-card-btn text-left flex flex-col gap-2 cursor-pointer group">
-            <div class="tarot-card-front w-full aspect-[5/8] rounded-[12px] p-[4px] flex flex-col">
+            <div class="tarot-card-front tarot-card-front-sm w-full aspect-[9/16]">
               ${renderTarotCardFrontHTML(c, false, { size: 'sm' })}
             </div>
-            <div class="px-1 flex items-center justify-between gap-1 min-w-0">
+            <div class="px-0.5 space-y-0.5 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <p class="font-serif-tarot text-sm font-semibold text-[var(--foreground)] truncate">${c.nameKo}</p>
+                <span class="text-xs text-gold shrink-0">${c.element}</span>
+              </div>
               <p class="text-xs text-[var(--muted-foreground)] truncate">${c.upright.keywords.slice(0, 2).join(' · ')}</p>
-              <span class="text-xs text-gold shrink-0">${c.element}</span>
             </div>
           </button>
         `).join('');
@@ -2546,8 +2604,8 @@
         document.getElementById('modalCardTitle').textContent = `${card.nameKo} (${card.nameEn})`;
         document.getElementById('modalBody').innerHTML = `
           <div class="flex flex-col sm:flex-row gap-5">
-            <div class="w-40 sm:w-44 mx-auto sm:mx-0 shrink-0 flex flex-col gap-2">
-              <div class="tarot-card-front w-full aspect-[5/8] rounded-[13px] p-[5px] flex flex-col">
+            <div class="w-44 sm:w-48 mx-auto sm:mx-0 shrink-0 flex flex-col gap-2.5">
+              <div class="tarot-card-front w-full aspect-[9/16]">
                 ${renderTarotCardFrontHTML(card, false, { size: 'lg' })}
               </div>
               <div class="flex items-center justify-center gap-2 text-xs text-[var(--muted-foreground)]">
